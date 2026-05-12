@@ -8,6 +8,7 @@ options.addArguments('--no-sandbox');
 options.addArguments('--disable-dev-shm-usage');
 options.addArguments('--window-size=1920,1080');
 
+
 async function testes() {
 
     let driver = await new Builder()
@@ -16,12 +17,13 @@ async function testes() {
         .build();
 
     console.log('Abrindo site...');
-    // await driver.get('https://fatec.sp.gov.br/');
-    await driver.get('https://www.fatecsp.br/');
+    //await driver.get('https://fatec.sp.gov.br/');
+    //await driver.get('https://www.fatecsp.br/');
+    await driver.get('https://www.cps.sp.gov.br/');
 
     const titulo = await driver.getTitle();
     console.log('Título:', titulo);
-    expect(titulo).to.include('Fatec');
+    expect(titulo).to.include('Centro Paula Souza');
 
     const menu = await driver.findElement(By.css('nav'));
     const visivel = await menu.isDisplayed();
@@ -29,8 +31,9 @@ async function testes() {
     expect(visivel).to.be.true;
 
 
-    const campoBusca = await driver.findElement(By.css('input[type="search"], input[name*="busca"]'));
+    const campoBusca = await driver.findElement(By.css('input[type="search"], input[name*="s"]'));
     await campoBusca.sendKeys('cursos\n');
+    console.log("Aguardando pesquisa")
     await driver.wait(until.urlContains('curso'), 5000);
     console.log('Redirecionamento OK');
 
